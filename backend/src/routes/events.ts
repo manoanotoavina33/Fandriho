@@ -60,9 +60,9 @@ router.get("/:id", async (req, res) => {
 // 3. CRÉER UN ÉVÉNEMENT (Organisateurs & Admins uniquement)
 router.post("/", checkJwt, requireRole(["ORGANIZER", "ADMIN"]), async (req: AuthRequest, res) => {
   try {
-    const { title, description, date, location, category, image, tiers } = req.body;
+    const { title, description, date, location, categoryId, image, tiers } = req.body;
 
-    if (!title || !description || !date || !location || !category) {
+    if (!title || !description || !date || !location || !categoryId) {
       return res.status(400).json({ message: "Veuillez remplir tous les champs obligatoires." });
     }
 
@@ -76,7 +76,7 @@ router.post("/", checkJwt, requireRole(["ORGANIZER", "ADMIN"]), async (req: Auth
         description,
         date: new Date(date),
         location,
-        category,
+        categoryId,
         image: image || null,
         organizerId: req.user!.id,
         tiers: {
@@ -103,7 +103,7 @@ router.post("/", checkJwt, requireRole(["ORGANIZER", "ADMIN"]), async (req: Auth
 router.put("/:id", checkJwt, requireRole(["ORGANIZER", "ADMIN"]), async (req: AuthRequest, res) => {
   try {
     const id = req.params.id as string;
-    const { title, description, date, location, category, image, tiers } = req.body;
+    const { title, description, date, location, categoryId, image, tiers } = req.body;
 
     const existingEvent = await prisma.event.findUnique({
       where: { id },
@@ -126,7 +126,7 @@ router.put("/:id", checkJwt, requireRole(["ORGANIZER", "ADMIN"]), async (req: Au
         description: description !== undefined ? description : existingEvent.description,
         date: date !== undefined ? new Date(date) : existingEvent.date,
         location: location !== undefined ? location : existingEvent.location,
-        category: category !== undefined ? category : existingEvent.category,
+        categoryId: categoryId !== undefined ? categoryId : existingEvent.categoryId,
         image: image !== undefined ? image : existingEvent.image,
       },
       include: {
@@ -214,7 +214,7 @@ router.delete("/:id", checkJwt, requireRole(["ORGANIZER", "ADMIN"]), async (req:
 // 6. EFFECTUER UNE RÉSERVATION (Connecté)
 router.post("/bookings/create", checkJwt, async (req: AuthRequest, res) => {
   try {
-    const { eventId, tierId, quantity } = req.body;
+    const { eventId, tierId, quantity, phone } = req.body;
 
     if (!eventId || !tierId || !quantity || quantity <= 0) {
       return res.status(400).json({ message: "Données de réservation invalides." });
@@ -258,6 +258,7 @@ router.post("/bookings/create", checkJwt, async (req: AuthRequest, res) => {
         totalAmount,
         paymentStatus: "CONFIRMED", // Dans ce flux de test, on confirme directement
         qrCode: qrCodeMock,
+        phone: phone || null,
       },
       include: {
         event: true,

@@ -4,6 +4,7 @@ import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
+import EventDetails from "./pages/EventDetails";
 import { Ticket, Calendar, User, LayoutDashboard, LogIn } from "lucide-react";
 
 function App() {
@@ -99,6 +100,7 @@ function App() {
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<Home user={user} />} />
+            <Route path="/events/:id" element={<EventDetails user={user} />} />
             <Route
               path="/login"
               element={

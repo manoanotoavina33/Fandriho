@@ -373,6 +373,7 @@ export default function Dashboard({ user, onLogout }: { user: any; onLogout: () 
                       </div>
 
                       <div className="grid grid-cols-3 gap-2 border-t border-slate-100 pt-4">
+{user.role === "ORGANIZER" || user.role === "ADMIN" ? (
                         <button
                           onClick={() => viewEventBookings(event)}
                           className="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 p-3 rounded-xl font-bold text-xs flex flex-col items-center gap-1 transition-all active:scale-95"
@@ -381,6 +382,7 @@ export default function Dashboard({ user, onLogout }: { user: any; onLogout: () 
                           <Users size={16} />
                           <span>Contacts</span>
                         </button>
+                      ) : null}
                         <button
                           onClick={() => openEditModal(event)}
                           className="bg-slate-50 hover:bg-slate-100 text-slate-700 p-3 rounded-xl font-bold text-xs flex flex-col items-center gap-1 transition-all active:scale-95"

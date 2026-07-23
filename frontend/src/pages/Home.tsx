@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import api from "../services/api";
 import { Search, Calendar, MapPin, Tag, ArrowRight, Loader, X, Ticket, Check } from "lucide-react";
 
@@ -192,8 +192,9 @@ export default function Home({ user }: { user: any }) {
                 : 0;
 
               return (
-                <div
+                <Link
                   key={event.id}
+                  to={`/events/${event.id}`}
                   className="group bg-white rounded-3xl overflow-hidden border border-slate-200/80 hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer flex flex-col justify-between shadow-sm"
                 >
                   <div>
@@ -242,15 +243,14 @@ export default function Home({ user }: { user: any }) {
                   </div>
 
                   <div className="p-6 pt-0">
-                    <button
-                      onClick={() => handleOpenBooking(event)}
+                    <div
                       className="w-full bg-slate-50 group-hover:bg-indigo-600 group-hover:text-white text-slate-700 py-3.5 rounded-2xl font-bold flex items-center justify-center gap-1.5 transition-all duration-300 active:scale-98"
                     >
                       Réserver maintenant
                       <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform duration-300" />
-                    </button>
+                    </div>
                   </div>
-                </div>
+                </Link>
               );
             })}
           </div>

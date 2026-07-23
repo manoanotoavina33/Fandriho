@@ -1,5 +1,5 @@
 import { PrismaClient } from "@prisma/client";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 
 const prisma = new PrismaClient();
 
@@ -18,8 +18,18 @@ async function main() {
     data: {
       email: "organizer@fandriho.com",
       password: hashedOrganizerPassword,
-      name: "Toky (Organisateur)",
+      name: "Toky",
       role: "ORGANIZER",
+    },
+  });
+
+  // Create an ADMIN user for management
+  const adminUser = await prisma.user.create({
+    data: {
+      email: "admin@fandriho.com",
+      password: hashedOrganizerPassword, // reuse same hashed password for demo
+      name: "Admin",
+      role: "ADMIN",
     },
   });
 
@@ -29,7 +39,7 @@ async function main() {
     data: {
       email: "client@fandriho.com",
       password: hashedCustomerPassword,
-      name: "Rindra (Client)",
+      name: "Rindra",
       role: "CUSTOMER",
     },
   });
@@ -92,7 +102,7 @@ async function main() {
   console.log("Seeding terminé avec succès !");
   console.log("\n--- Comptes créés pour vos tests ---");
   console.log("1. ORGANISATEUR :");
-  console.log("   - Email : organizer@fandriho.com");
+  console.log("   - Email : organizer@fandriho.mg");
   console.log("   - Mot de passe : password123");
   console.log("2. CLIENT :");
   console.log("   - Email : client@fandriho.com");
